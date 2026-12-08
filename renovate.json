@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>treetrum/renovate-config"]
+  "extends": ["github>treetrum/renovate-config"],
+  "packageRules": [
+    {
+      "description": "vsce rejects @types/vscode newer than the engines.vscode minimum (^1.116.0). Keep this cap equal to that minimum.",
+      "matchPackageNames": ["@types/vscode"],
+      "allowedVersions": "<=1.116.0"
+    }
+  ]
 }
